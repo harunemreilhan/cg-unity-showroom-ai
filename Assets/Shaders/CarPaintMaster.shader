@@ -2,17 +2,17 @@ Shader "ShowroomAI/CarPaintMaster"
 {
     Properties
     {
-        _BaseColor ("Paint Base Color", Color) = (0.08, 0.28, 0.78, 1.0)
+        _BaseColor ("Paint Base Color", Color) = (0.12, 0.36, 0.88, 1.0)
         _BaseMap ("Albedo Map", 2D) = "white" {}
         [Normal] _BumpMap ("Normal Map", 2D) = "bump" {}
-        _BumpScale ("Normal Scale", Range(0.0, 2.0)) = 0.6
-        _AmbientStrength ("Ambient Strength", Range(0.0, 1.0)) = 0.24
+        _BumpScale ("Normal Scale", Range(0.0, 2.0)) = 0.4
+        _AmbientStrength ("Ambient Strength", Range(0.0, 1.0)) = 0.45
         _SpecColor ("Specular Color", Color) = (1.0, 1.0, 1.0, 1.0)
-        _Shininess ("Shininess", Range(4.0, 256.0)) = 110.0
-        _SpecStrength ("Specular Strength", Range(0.0, 3.0)) = 1.45
+        _Shininess ("Shininess", Range(4.0, 256.0)) = 90.0
+        _SpecStrength ("Specular Strength", Range(0.0, 3.0)) = 1.65
         _FresnelColor ("Clearcoat Fresnel Color", Color) = (0.85, 0.95, 1.0, 1.0)
-        _FresnelPower ("Fresnel Power", Range(0.5, 8.0)) = 3.2
-        _FresnelStrength ("Fresnel Strength", Range(0.0, 2.0)) = 0.75
+        _FresnelPower ("Fresnel Power", Range(0.5, 8.0)) = 2.8
+        _FresnelStrength ("Fresnel Strength", Range(0.0, 2.0)) = 0.90
         // [B] Bonus: 0 = Per-Pixel Blinn-Phong, 1 = Gouraud (Per-Vertex), 2 = Flat (Faceted)
         _ShadingMode ("Shading Mode (0=PerPixel, 1=Gouraud, 2=Flat)", Float) = 0.0
     }

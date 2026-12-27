@@ -7,6 +7,7 @@ namespace ShowroomAI
     /// - Generates a procedural neon sine-wave & grid Texture2D from C# code
     /// - Animates its UV offset every frame for a live luxury showroom digital wall
     /// </summary>
+    [ExecuteAlways]
     [RequireComponent(typeof(Renderer))]
     public class ProceduralLEDWall : MonoBehaviour
     {
@@ -15,8 +16,14 @@ namespace ShowroomAI
         private Material _mat;
         private Vector2 _offset;
 
-        private void Start()
+        private void OnEnable()
         {
+            BuildTexture();
+        }
+
+        private void BuildTexture()
+        {
+            if (_tex != null) return;
             const int w = 512, h = 256;
             _tex = new Texture2D(w, h, TextureFormat.RGBA32, true)
             {
@@ -49,19 +56,20 @@ namespace ShowroomAI
             }
             _tex.Apply(true);
 
-            _mat = GetComponent<Renderer>().material;
+            _mat = Application.isPlaying ? GetComponent<Renderer>().material : GetComponent<Renderer>().sharedMaterial;
+            if (_mat == null) return;
             _mat.SetTexture("_BaseMap", _tex);
             if (_mat.HasProperty("_EmissionMap"))
             {
                 _mat.EnableKeyword("_EMISSION");
                 _mat.SetTexture("_EmissionMap", _tex);
-                _mat.SetColor("_EmissionColor", Color.white * 1.4f);
+                _mat.SetColor("_EmissionColor", Color.white * 1.5f);
             }
         }
 
         private void Update()
         {
-            if (_mat == null) return;
+            if (!Application.isPlaying || _mat == null) return;
             _offset += scrollSpeed * Time.deltaTime;
             _offset.x = Mathf.Repeat(_offset.x, 1f);
             _offset.y = Mathf.Repeat(_offset.y, 1f);
